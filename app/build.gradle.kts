@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.parcelize)
 }
 
 android {
@@ -140,6 +141,21 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    // circuit
+    implementation(libs.circuit.overlay)
+    implementation(libs.circuit.gesturenav)
+    implementation(libs.circuit.codegen.annotations)
+    ksp(libs.circuit.codegen)
+    implementation(libs.circuitx)
+    testImplementation(libs.circuit.test)
+    implementation(libs.circuit.runtime.presenter)
+    implementation(libs.circuit.runtime.ui)
+    implementation(libs.circuit.retained)
+    implementation(libs.circuit.foundation)
+    testImplementation(libs.circuit.test)
+    api(libs.circuit.codegen.annotations)
+    ksp(libs.circuit.codegen)
 }
 
 kapt {
